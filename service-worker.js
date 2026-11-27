@@ -1,4 +1,4 @@
-const CACHE_NAME = "tube-pwa-v33-geminikey";
+const CACHE_NAME = "tube-pwa-v36-flashlite";
 const APP_SHELL = [
   "./",
   "./index.html",
