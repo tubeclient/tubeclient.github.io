@@ -1,4 +1,7 @@
-const CACHE_NAME = "tube-pwa-v38";
+// OneSignal push (v16). Çevrimdışıyken CDN'e ulaşılamazsa SW'nin kurulumu bozulmasın.
+try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js"); } catch (e) {}
+
+const CACHE_NAME = "tube-pwa-v40";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -26,12 +29,12 @@ self.addEventListener("activate", (event) => {
     await self.clients.claim();
     if (isUpdate) {
       try {
-        await self.registration.showNotification("Tube 2.6 hazır", {
+        await self.registration.showNotification("Tube 2.7 hazır", {
           body: "Yeni sürüm yüklendi. Dokunarak güncelle.",
           icon: "./icons/icon-192.png",
           badge: "./icons/icon-192.png",
-          tag: "tube-update-2.6",
-          data: { url: self.registration.scope + "?upd=2.6" }
+          tag: "tube-update-2.7",
+          data: { tubeLocal: true, url: self.registration.scope + "?upd=2.7" }
         });
       } catch (e) {
         // Bildirim izni yoksa sessizce geç; uygulama içi bildirim yine görünür.
@@ -41,6 +44,8 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("notificationclick", (event) => {
+  // OneSignal bildirimlerini OneSignal yönetir; burada sadece Tube'un yerel güncelleme bildirimi.
+  if (!(event.notification.data && event.notification.data.tubeLocal)) return;
   event.notification.close();
   const url = (event.notification.data && event.notification.data.url) || self.registration.scope;
   event.waitUntil((async () => {

@@ -28,3 +28,14 @@ tarayıcıya gönderilmez.
 
 Not: Bu uç, izinli kaynaklar dışından gelen istekleri reddeder ve video
 kimliği/zaman aralığını doğrular; yine de kotanı izlemen önerilir.
+
+----------------------------------------------------------------
+PUSH BİLDİRİMİ — ONESIGNAL (Tube 2.7)
+----------------------------------------------------------------
+- index.html <head> içinde OneSignal SDK + init (appId 77737e32-...).
+- service-worker.js, OneSignal SW'yi importScripts ile içeri alır
+  (init'te serviceWorkerPath: "service-worker.js"). Tek SW, tek scope.
+- OneSignalSDKWorker.js kökte yedek olarak durur; aynı site kökünden
+  (https://.../OneSignalSDKWorker.js) erişilebilir olmalı.
+- 2.7 push'unu OneSignal panelinden (Messages > New Push) ya da REST API
+  ile gönder; kullanıcılara tube_version=2.7 etiketi otomatik atanır.
