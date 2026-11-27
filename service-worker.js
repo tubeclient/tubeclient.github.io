@@ -1,4 +1,4 @@
-const CACHE_NAME = "tube-pwa-v32-airmouse";
+const CACHE_NAME = "tube-pwa-v33-geminikey";
 const APP_SHELL = [
   "./",
   "./index.html",

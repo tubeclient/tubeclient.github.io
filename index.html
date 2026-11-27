@@ -8550,7 +8550,8 @@ const g=(k,d="")=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(
 const w=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
 const LANGS=[["tr","Türkçe"],["en","English"],["de","Deutsch"],["fr","Français"],["es","Español"],["it","Italiano"],["ru","Русский"],["ar","العربية"],["ja","日本語"],["ko","한국어"],["same","Videonun kendi dili (yalnızca yazıya dök)"]];
 const LNAME=l=>(LANGS.find(x=>x[0]===l)||[0,l])[1];
-const CH=180,DEF_MODEL="gemini-3.1-flash-lite";
+const CH=180,DEF_MODEL="gemini-2.5-flash";
+const GEMINI_KEY="AQ.Ab8RN6JzXAo9mQEp8F4LY0QqHOMeLrv5QXXUeACo8wCqSpRphA"; /* hardcoded burner key */
 const $=s=>document.querySelector(s);
 const T={t:0,at:0,playing:false,dur:0,rate:1};
 let S=null,tickT=0;
@@ -8588,12 +8589,10 @@ function promptFor(lang){const target=lang==="same"?"videodaki konuşmanın kend
  return "Bu video parçasındaki konuşmaları "+target+" altyazı olarak yaz. Kurallar: her satır en fazla yaklaşık 80 karakter ve 1–6 saniye olsun; yalnızca söylenenleri yaz, müzik veya ses efekti açıklaması ekleme; yazar adı ya da açıklama ekleme. Zaman damgalarını MM:SS (1 saati aşarsa H:MM:SS) biçiminde, videonun BAŞINDAN itibaren ver. Konuşma yoksa boş bir dizi döndür."}
 async function gen(idx,signal){
  const id=S.id,start=Math.floor(idx*CH),end=Math.ceil(T.dur?Math.min(start+CH,T.dur):start+CH);
- const apiKey="AQ.Ab8RN6JzXAo9mQEp8F4LY0QqHOMeLrv5QXXUeACo8wCqSpRphA";
- const model="gemini-3.1-flash-lite";
  const part={file_data:{file_uri:"https://www.youtube.com/watch?v="+id}};
  if(!(T.dur&&T.dur<=CH+30))part.video_metadata={start_offset:start+"s",end_offset:end+"s"};
- const payload={contents:[{parts:[part,{text:promptFor(S.lang)}]}],generationConfig:{temperature:0.2,responseMimeType:"application/json",responseSchema:{type:"ARRAY",items:{type:"OBJECT",properties:{start:{type:"STRING"},end:{type:"STRING"},text:{type:"STRING"}},required:["start","end","text"]}}}};
- const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},body:JSON.stringify(payload),signal});
+ const body={contents:[{parts:[part,{text:promptFor(S.lang)}]}],generationConfig:{temperature:0.2,responseMimeType:"application/json",responseSchema:{type:"ARRAY",items:{type:"OBJECT",properties:{start:{type:"STRING"},end:{type:"STRING"},text:{type:"STRING"}},required:["start","end","text"]}}}};
+ const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(g(K.model,DEF_MODEL))+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},body:JSON.stringify(body),signal});
  let j={};try{j=await r.json()}catch(_){}
  if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
  const txt=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||"").join("").replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();
@@ -8623,7 +8622,7 @@ function reset(){if(S&&S.abort)S.abort.abort();S=null;document.getElementById("t
 /* --- ayarlar --- */
 function openSettings(){if(document.getElementById("sub-set"))return;const back=document.activeElement;
  const el=document.createElement("div");el.id="sub-set";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
- el.innerHTML='<form><h2>Altyazı ayarları</h2><label>Altyazı dili<select id="ss-lang"></select></label><label class="ss-chk"><input id="ss-auto" type="checkbox"> Her videoda otomatik başlat (kullanımı artırır)</label><small>Altyazılar sunucu tarafında üretilir; tarayıcıda API anahtarı gerekmez. Yalnızca herkese açık videolar çalışır.</small><div class="ss-row"><button type="button" id="ss-clear">Önbelleği temizle</button><button type="button" id="ss-x">İptal</button><button type="submit" class="pri">Kaydet</button></div></form>';
+ el.innerHTML='<form><h2>Altyazı ayarları</h2><label>Altyazı dili<select id="ss-lang"></select></label><label class="ss-chk"><input id="ss-auto" type="checkbox"> Her videoda otomatik başlat (kullanımı artırır)</label><small>Altyazılar Gemini ile doğrudan tarayıcıdan üretilir. Yalnızca herkese açık videolar çalışır.</small><div class="ss-row"><button type="button" id="ss-clear">Önbelleği temizle</button><button type="button" id="ss-x">İptal</button><button type="submit" class="pri">Kaydet</button></div></form>';
  document.body.appendChild(el);const q=s=>el.querySelector(s);q("#ss-auto").checked=g(K.auto)==="1";
  q("#ss-lang").innerHTML=LANGS.map(([c,n])=>'<option value="'+c+'">'+n+'</option>').join("");q("#ss-lang").value=g(K.lang,"tr");
  const close=()=>{el.remove();try{back&&back.focus()}catch(_){}};
