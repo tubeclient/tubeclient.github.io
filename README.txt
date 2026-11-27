@@ -13,18 +13,13 @@ Kurulum / yayınlama:
 - Favicon ve uygulama ikonları aynı Tube simgesini kullanır.
 
 ----------------------------------------------------------------
-ALTYAZI — VERCEL KURULUMU (anahtar sunucuda)
+ALTYAZI — VERCEL KURULUMU
 ----------------------------------------------------------------
-Altyazılar /api/subtitles uç noktası üzerinden üretilir; Gemini anahtarı
-tarayıcıya gönderilmez.
+Altyazılar /api/subtitles uç noktası üzerinden üretilir. Gemini API
+anahtarı api/subtitles.js dosyasında sabit tanımlıdır; Vercel ortam
+değişkeni (GEMINI_API_KEY) girmen gerekmez.
 
-1) Vercel > Proje > Settings > Environment Variables:
-     GEMINI_API_KEY = <aistudio.google.com/apikey anahtarın>
-   (İstersen) GEMINI_MODEL = gemini-2.5-flash
-   (İstersen) ALLOWED_ORIGINS = https://tubeclient.vercel.app,https://...
-2) Yeniden deploy et (env değişkenleri deploy'dan sonra geçerli olur).
-3) Anahtarı Google Cloud'da yalnızca "Generative Language API" ile kısıtla
-   (HTTP referrer kısıtı sunucu isteklerinde çalışmaz).
+Not: Anahtar sunucu dosyasına sabit yazıldığı için bu depoyu herkese açık
+paylaşırsan anahtar da görünür. Google Cloud'da API kısıtlaması ve kota
+limiti kullanman önerilir.
 
-Not: Bu uç, izinli kaynaklar dışından gelen istekleri reddeder ve video
-kimliği/zaman aralığını doğrular; yine de kotanı izlemen önerilir.

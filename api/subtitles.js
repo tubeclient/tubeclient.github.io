@@ -1,4 +1,4 @@
-// Altyazı proxy'si: Gemini anahtarı yalnızca Vercel ortam değişkeninde (GEMINI_API_KEY) tutulur.
+// Altyazı proxy'si: Gemini anahtarı sunucu tarafında sabit tanımlıdır.
 // Tarayıcı bu uca POST atar; istemci anahtarı görmez.
 
 const CH = 180; // 3 dakikalık parçalar (Vercel süre sınırı için kısa tutuldu)
@@ -40,8 +40,7 @@ export default async function handler(req, res) {
   }
   if (req.method !== "POST") return send(res, 405, { error: { message: "Yalnızca POST." } });
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return send(res, 500, { error: { message: "Sunucuda GEMINI_API_KEY tanımlı değil." } });
+  const apiKey = "AQ.Ab8RN6JzXAo9mQEp8F4LY0QqHOMeLrv5QXXUeACo8wCqSpRphA";
 
   let b = req.body;
   if (typeof b === "string") { try { b = JSON.parse(b); } catch (_) { b = null; } }
