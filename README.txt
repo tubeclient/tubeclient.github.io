@@ -1,10 +1,10 @@
-TUBE PWA/CLİENT
+TUBE PWA
 ========
 
 Kurulum / yayınlama:
 1. ZIP dosyasını açın.
 2. Klasörün içeriğini HTTPS destekleyen bir web sunucusuna yükleyin.
-3. Siteyi Chrome, Edge veya HTTPS desteklenen bir tarayıcıda açın.
+3. Siteyi Chrome, Edge veya desteklenen bir tarayıcıda açın.
 4. Tarayıcı menüsünden "Uygulamayı yükle" / "Ana ekrana ekle" seçeneğini kullanın.
 
 Önemli:
@@ -13,9 +13,9 @@ Kurulum / yayınlama:
 - Favicon ve uygulama ikonları aynı Tube simgesini kullanır.
 
 ----------------------------------------------------------------
-ALTYAZI — VERCEL/NETLİFY KURULUMU (anahtar sunucuda)
+ALTYAZI — VERCEL KURULUMU (anahtar sunucuda)
 ----------------------------------------------------------------
-Altyazılar(sadece vercel/netlify için) /api/subtitles uç noktası üzerinden üretilir; Gemini anahtarı
+Altyazılar /api/subtitles uç noktası üzerinden üretilir; Gemini anahtarı
 tarayıcıya gönderilmez.
 
 1) Vercel > Proje > Settings > Environment Variables:

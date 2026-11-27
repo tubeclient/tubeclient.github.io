@@ -2758,6 +2758,20 @@ html.tube-lp :is(.ts-switch,.tla-switch,.pl-gs,[role=switch])::before,html.tube-
 html.tube-lp :is(.ts-glass-lab,.ts-lab-surface,.v-glass,.ws-glass){background:color-mix(in srgb,var(--t) 8%,transparent)!important;border:1px solid var(--b)!important}
 html.tube-lp .slider-container,html.tube-lp .slider-thumb-inner,html.tube-lp .slider-thumb-clone,html.tube-lp .slider-track-clone{display:none!important}
 html.tube-lp input[type=range]{accent-color:var(--a)!important;background:transparent;backdrop-filter:none!important;box-shadow:none!important}
+
+/* Düşük güç 2.6: daha agresif optimizasyon */
+html.tube-lp *,html.tube-lp *::before,html.tube-lp *::after{
+  animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;
+  scroll-behavior:auto!important;box-shadow:none!important;
+}
+html.tube-lp .amb{display:none!important}
+html.tube-lp .grid>*{content-visibility:auto;contain-intrinsic-size:auto 280px}
+html.tube-lp .card:hover,html.tube-lp .card:hover img{transform:none!important}
+html.tube-lp .liquid-toggle *,html.tube-lp #th.liquid-toggle{transition:none!important}
+html.tube-lp .logo::after{
+  content:"";display:inline-block;width:18px;height:18px;flex:none;margin-left:4px;vertical-align:middle;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20C4 11 9 5 20 4c0 11-5 16-13 16z' fill='%2366d18a'/%3E%3Cpath d='M4 20 13 11' stroke='%23e9fff0' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
 </style>
 <style id="tube-v25-css">
 html.shorts-page .sa button,html.shorts-page .sa .btn,html.shorts-page .sa button:focus,html.shorts-page .sa button:focus-visible,html.shorts-page .sa .btn:focus,html.shorts-page .sa .btn:focus-visible,html.shorts-page .sa button:active,html.shorts-page .sa .btn:active{outline:none!important;border:0!important;box-shadow:none!important}
@@ -2910,7 +2924,13 @@ const REG=["TR","US","GB","DE","FR","ES","IT","BR","IN","JP","KR","CA","AU","NL"
 $("#rg").onchange=e=>{region=e.target.value;LS.set("region",region);route()};
 IC.x='<path d="M6 6l12 12M18 6L6 18"/>';IC.tmPrev='<path d="M6 5h2.2v14H6zM19 5.6v12.8L9.4 12z"/>';IC.tmNext='<path d="M15.8 5H18v14h-2.2zM5 5.6v12.8L14.6 12z"/>';IC.tmPlay='<path d="M7.5 4.8v14.4L19.5 12z"/>';IC.tmPause='<path d="M6.5 4.8h3.8v14.4H6.5zM13.7 4.8h3.8v14.4h-3.8z"/>';IC.tmExpand='<path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/>';IC.log='<path d="M5 5h14M5 10h14M5 15h9M5 20h6"/>';IC.eye='<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>';
 const VERS=[
-{v:"2.5",t:"Düşük güç modu ve Shorts düzeni",cur:1,n:[
+{v:"2.6",t:"Güncelleme bildirimi, düşük güç optimizasyonu ve Tube 3.0",cur:1,n:[
+"Yeni sürüm geldiğinde ekranda sürüm bildirimi çıkar; 2.5 kullanan herkese ve önizlemeye gösterilir.",
+"Düşük güç modu daha optimize edildi: arka plan görseli, uzun animasyonlar ve gölgeler kapatıldı, liste kartları yalnızca görünürken çizilir.",
+"Düşük güç modu açıkken Tube logosunun yanında SVG bir yaprak simgesi görünür.",
+"Sol menüye Tube 3.0 geri sayımı eklendi: Tube 3.0 büyük bir yeniden tasarım olacak.",
+"Güncelleme günlüğü rozeti 2.6 oldu."]},
+{v:"2.5",t:"Düşük güç modu ve Shorts düzeni",n:[
 "Düşük güç modu eklendi: 4 GB ve altı cihazlarda otomatik açılır, Theme Studio'dan açılıp kapatılabilir.",
 "Düşük güç modunda blur yerine yarı saydam yüzeyler kullanılır; toggle ve slider'larda blur yoktur.",
 "Shorts yuvarlak tuşlarındaki çerçeve (outline) kaldırıldı.",
@@ -3148,6 +3168,34 @@ function rtxPage(){
   };
   requestAnimationFrame(frame);
 }
+
+const TUBE30_AT=new Date("2027-01-01T00:00:00+03:00");
+let T30_TIMER=0;
+function tube30Page(){
+  clearInterval(T30_TIMER);
+  if(!document.getElementById("t30-css")){
+    const st=document.createElement("style");st.id="t30-css";
+    st.textContent=".t30-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:8px 0 22px}.t30-clock div{padding:22px 12px;border-radius:22px;text-align:center;background:var(--s);border:1px solid var(--b)}.t30-clock b{display:block;font-size:clamp(34px,6vw,58px);font-weight:700;letter-spacing:-.03em;color:var(--a);font-variant-numeric:tabular-nums;line-height:1}.t30-clock small{display:block;margin-top:8px;opacity:.7;font-size:13px;letter-spacing:.06em;text-transform:uppercase}.t30-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}.t30-cards div{padding:18px;border-radius:20px;background:var(--s);border:1px solid var(--b)}.t30-cards b{display:block;margin-bottom:6px}.t30-cards span{opacity:.75;font-size:14px;line-height:1.5}.t30-note{opacity:.75;font-size:14px;line-height:1.6;margin-top:18px}@media(max-width:600px){.t30-clock{grid-template-columns:repeat(2,minmax(0,1fr))}}";
+    document.head.appendChild(st);
+  }
+  const dateTxt=TUBE30_AT.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+  app.innerHTML='<article style="max-width:960px;margin:24px auto 80px"><div class="hero"><small>TUBE · SONRAKİ BÜYÜK SÜRÜM</small><h2>Tube <em>3.0</em></h2><p>Büyük bir yeniden tasarım geliyor. Tube’un yüzü, düzeni ve kullanım hissi baştan çiziliyor.</p></div>'+
+    '<section class="t30-clock" aria-label="Geri sayım"><div><b id="t30d">--</b><small>gün</small></div><div><b id="t30h">--</b><small>saat</small></div><div><b id="t30m">--</b><small>dakika</small></div><div><b id="t30s">--</b><small>saniye</small></div></section>'+
+    '<p class="t30-note" id="t30n">Hedef tarih: '+dateTxt+'</p>'+
+    '<div class="t30-cards"><div><b>Baştan tasarım</b><span>Arayüz yeni bir görsel dil ve daha sade bir yapıyla yeniden kurulacak.</span></div><div><b>Yeni gezinme</b><span>Menü ve sayfa düzeni, günlük kullanımı daha kısa yollara indirecek biçimde ele alınıyor.</span></div><div><b>Ayrıntılar yakında</b><span>Yenilikler geri sayım bittikçe Güncelleme günlüğünde anlatılacak.</span></div></div>'+
+    '</article>';
+  const pad=n=>String(n).padStart(2,"0");
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+  function tick(){
+    const diff=TUBE30_AT.getTime()-Date.now();
+    if(diff<=0){set("t30d","00");set("t30h","00");set("t30m","00");set("t30s","00");const n=document.getElementById("t30n");if(n)n.textContent="Tube 3.0 yayında!";clearInterval(T30_TIMER);return}
+    const sec=Math.floor(diff/1000);
+    set("t30d",pad(Math.floor(sec/86400)));set("t30h",pad(Math.floor(sec%86400/3600)));set("t30m",pad(Math.floor(sec%3600/60)));set("t30s",pad(sec%60));
+  }
+  tick();
+  T30_TIMER=setInterval(tick,1000);
+  addEventListener("hashchange",function stop(){if(location.hash!=="#/tube30"){clearInterval(T30_TIMER);removeEventListener("hashchange",stop)}});
+}
 function changelogPage(){app.innerHTML=`<article style="max-width:900px;margin:24px auto 80px"><div class="hero"><small>TUBE · SÜRÜM GEÇMİŞİ</small><h2>Güncelleme <em>günlüğü</em></h2><p>İlk sürümden bugüne yapılan değişiklikler.</p></div>${VERS.map((V,i)=>`<section class="cl${V.cur?" cur":""}"><div class="cl-h"><b>v${V.v}</b>${V.cur?'<i class="nw">ŞU ANKİ</i>':""}<h3>${V.t}</h3><span class="sp"></span></div><ul>${V.n.map(x=>`<li>${x}</li>`).join("")}</ul></section>`).join("")}</article>`;
  app.querySelectorAll("[data-pv]").forEach(b=>b.onclick=()=>openPv(+b.dataset.pv))}
 
@@ -3277,7 +3325,7 @@ function speedPage(){
  }
  hintFor();dispMain();
 }
-const navL=[["#/",ic("home",18)+" Ana sayfa"],["#/subs",ic("subs",18)+" Abonelikler"],["#/shorts",ic("bolt",18)+" Shorts"],["#/playables",ic("game",18)+" Playables <i class='nw'>YENİ</i>"],["#/live",ic("play",18)+" Canlı yayın <i class='nw'>LIVE</i>"],["#/iptv",ic("play",18)+" IPTV <i class='nw'>YENİ</i>"],["h","Keşfet"],["#/music",ic("music",18)+" Tube Music <i class='nw'>YENİ</i>"],["#/cat/20",ic("game",18)+" Oyun"],["#/cat/25",ic("news",18)+" Haberler"],["#/cat/17",ic("trophy",18)+" Spor"],["h","Sen"],["#/lib/history",ic("folder",18)+" Kitaplık"],["#/upload",ic("plusc",18)+" Oluştur <i class='nw'>2.5</i>"],["#/theme",ic("contrast",18)+" Theme Studio <i class='nw'>NEW</i>"],["#/customizer",ic("cube",18)+" Theme Customizer <i class='nw'>NEW</i>"],["#/wallpaper",ic("wallpaper",18)+" Wallpaper Studio <i class='nw'>NEW</i>"],["#/lib/history",ic("hist",18)+" Geçmiş"],["#/lib/liked",ic("thumb",18)+" Beğenilen videolar"],["#/lib/later",ic("clock",18)+" Daha sonra izle"],["#/kedievi",ic("game",18)+" Kedi Evi <i class='nw'>TUBE</i>"],["#/eklentiler",ic("game",18)+" Eklentiler <i class=\x27nw\x27>YENİ</i>"],["h","Bilgi"],["#/about",ic("eye",18)+" Tube hakkında"],["#/help",ic("news",18)+" Sorun giderme"],["#/changelog",ic("log",18)+" Güncelleme günlüğü <i class='nw'>v2.5</i>"],["#/privacy",ic("news",18)+" Gizlilik Politikası"],["#/terms",ic("news",18)+" Kullanım Şartları"],["h","Ek Bilgiler"],["#/speedtest",ic("bolt",18)+" Hız testi <i class='nw'>YENİ</i>"]];
+const navL=[["#/tube30",ic("spark",18)+" Tube 3.0 <i class='nw'>GERİ SAYIM</i>"],["#/",ic("home",18)+" Ana sayfa"],["#/subs",ic("subs",18)+" Abonelikler"],["#/shorts",ic("bolt",18)+" Shorts"],["#/playables",ic("game",18)+" Playables <i class='nw'>YENİ</i>"],["#/live",ic("play",18)+" Canlı yayın <i class='nw'>LIVE</i>"],["#/iptv",ic("play",18)+" IPTV <i class='nw'>YENİ</i>"],["h","Keşfet"],["#/music",ic("music",18)+" Tube Music <i class='nw'>YENİ</i>"],["#/cat/20",ic("game",18)+" Oyun"],["#/cat/25",ic("news",18)+" Haberler"],["#/cat/17",ic("trophy",18)+" Spor"],["h","Sen"],["#/lib/history",ic("folder",18)+" Kitaplık"],["#/upload",ic("plusc",18)+" Oluştur <i class='nw'>2.5</i>"],["#/theme",ic("contrast",18)+" Theme Studio <i class='nw'>NEW</i>"],["#/customizer",ic("cube",18)+" Theme Customizer <i class='nw'>NEW</i>"],["#/wallpaper",ic("wallpaper",18)+" Wallpaper Studio <i class='nw'>NEW</i>"],["#/lib/history",ic("hist",18)+" Geçmiş"],["#/lib/liked",ic("thumb",18)+" Beğenilen videolar"],["#/lib/later",ic("clock",18)+" Daha sonra izle"],["#/kedievi",ic("game",18)+" Kedi Evi <i class='nw'>TUBE</i>"],["#/eklentiler",ic("game",18)+" Eklentiler <i class=\x27nw\x27>YENİ</i>"],["h","Bilgi"],["#/about",ic("eye",18)+" Tube hakkında"],["#/help",ic("news",18)+" Sorun giderme"],["#/changelog",ic("log",18)+" Güncelleme günlüğü <i class='nw'>v2.6</i>"],["#/privacy",ic("news",18)+" Gizlilik Politikası"],["#/terms",ic("news",18)+" Kullanım Şartları"],["h","Ek Bilgiler"],["#/speedtest",ic("bolt",18)+" Hız testi <i class='nw'>YENİ</i>"]];
 function navOK([h,t]){if(!PV)return true;if(h=="#/changelog")return false;if(h=="#/shorts")return !!PV.sh;if(["#/playables","#/kedievi","#/live","#/theme","#/customizer","#/wallpaper","#/privacy","#/terms","#/about","#/faq","#/shortcuts","#/help","#/music"].includes(h))return !!PV.pl;if(h=="h"&&t=="Bilgi")return !!PV.pl;return true}
 function drawNav(){
  const nv=$("#nv");
@@ -3896,7 +3944,7 @@ async function iptvPage(){
 }
 
 let ROUTE_ID=0;async function route(){const RID=++ROUTE_ID;if(location.hash==="#/upload"){stopLocalCommentsWatch();io&&io.disconnect();PGW=null;drawNav();return tubeUpload()}stopLocalCommentsWatch();const[,p,a,b]=location.hash.split("/");const x=a&&decodeURIComponent(a);scrollTo(0,0);io&&io.disconnect();PGW=null;drawNav();
- try{if(PV&&((p=="shorts"&&!PV.sh)||(["playables","kedievi","live","theme","customizer","wallpaper","privacy","terms","about","faq","shortcuts","help","music"].includes(p)&&!PV.pl)||p=="changelog"))await home("");else if(p=="watch")await watch(x);else if(p=="search")await search(x,{type:"video",order:"relevance",dur:"",date:"",live:""});else if(p=="channel")await channel(x,b);else if(p=="playlist")await playlist(x);else if(p=="music")await tubeMusic(x);else if(p=="cat")await home(x);else if(p=="subs")await subs();else if(p=="lib")lib(x);else if(p=="shorts")await shorts(x);else if(p=="playables")await playables(x);else if(p=="kedievi")kediEviPage();else if(p=="live")await livePage();else if(p=="iptv")await iptvPage();else if(p=="changelog")changelogPage();else if(p=="eklentiler"){if(window.tubePluginsPage)tubePluginsPage();else app.innerHTML='<p class="err">Eklentiler yüklenemedi.</p>'}else if(p=="speedtest")speedPage();else if(p=="rtx")rtxPage();else if(p=="about")aboutPage();else if(p=="faq")faqPage();else if(p=="shortcuts")shortcutsPage();else if(p=="help")helpPage();else if(p=="privacy")privacyPage();else if(p=="terms")termsPage();else if(p=="theme")themeStudio();else if(p=="customizer")customizerStudio();else if(p=="wallpaper")wallpaperStudio();else if(p=="LOGINSUCCESS"){app.innerHTML='<div class="ok"><svg viewBox="0 0 52 52" width="110"><circle cx="26" cy="26" r="24" fill="none" stroke="#ff3355" stroke-width="3"/><path d="M14 27l8 8 16-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Giriş başarılı</h1><small>Yönlendiriliyorsunuz…</small></div>';drawHdr();setTimeout(()=>{const r=sessionStorage.getItem("ret")||"#/";sessionStorage.removeItem("ret");location.hash=r.startsWith("#/LOGIN")?"#/":r},1200)}else if(p=="LOGINERROR")app.innerHTML='<p class="err">Giriş başarısız veya iptal edildi.</p>';else await home("")}
+ try{if(PV&&((p=="shorts"&&!PV.sh)||(["playables","kedievi","live","theme","customizer","wallpaper","privacy","terms","about","faq","shortcuts","help","music"].includes(p)&&!PV.pl)||p=="changelog"))await home("");else if(p=="watch")await watch(x);else if(p=="search")await search(x,{type:"video",order:"relevance",dur:"",date:"",live:""});else if(p=="channel")await channel(x,b);else if(p=="playlist")await playlist(x);else if(p=="music")await tubeMusic(x);else if(p=="cat")await home(x);else if(p=="subs")await subs();else if(p=="lib")lib(x);else if(p=="shorts")await shorts(x);else if(p=="playables")await playables(x);else if(p=="kedievi")kediEviPage();else if(p=="live")await livePage();else if(p=="iptv")await iptvPage();else if(p=="changelog")changelogPage();else if(p=="eklentiler"){if(window.tubePluginsPage)tubePluginsPage();else app.innerHTML='<p class="err">Eklentiler yüklenemedi.</p>'}else if(p=="tube30")tube30Page();else if(p=="speedtest")speedPage();else if(p=="rtx")rtxPage();else if(p=="about")aboutPage();else if(p=="faq")faqPage();else if(p=="shortcuts")shortcutsPage();else if(p=="help")helpPage();else if(p=="privacy")privacyPage();else if(p=="terms")termsPage();else if(p=="theme")themeStudio();else if(p=="customizer")customizerStudio();else if(p=="wallpaper")wallpaperStudio();else if(p=="LOGINSUCCESS"){app.innerHTML='<div class="ok"><svg viewBox="0 0 52 52" width="110"><circle cx="26" cy="26" r="24" fill="none" stroke="#ff3355" stroke-width="3"/><path d="M14 27l8 8 16-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Giriş başarılı</h1><small>Yönlendiriliyorsunuz…</small></div>';drawHdr();setTimeout(()=>{const r=sessionStorage.getItem("ret")||"#/";sessionStorage.removeItem("ret");location.hash=r.startsWith("#/LOGIN")?"#/":r},1200)}else if(p=="LOGINERROR")app.innerHTML='<p class="err">Giriş başarısız veya iptal edildi.</p>';else await home("")}
  catch(e){if(RID!==ROUTE_ID)return;app.innerHTML=`<p class="err">Sayfa açılamadı: ${esc(e.message)}</p>`}}
 const CLIENT_ID="345076866459-3de7l8jedikd730bfcnec981vau70up3.apps.googleusercontent.com";
 let AT=sessionStorage.getItem("at")||"",tc;
@@ -8551,7 +8599,7 @@ const w=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
 const LANGS=[["tr","Türkçe"],["en","English"],["de","Deutsch"],["fr","Français"],["es","Español"],["it","Italiano"],["ru","Русский"],["ar","العربية"],["ja","日本語"],["ko","한국어"],["same","Videonun kendi dili (yalnızca yazıya dök)"]];
 const LNAME=l=>(LANGS.find(x=>x[0]===l)||[0,l])[1];
 const CH=180,DEF_MODEL="gemini-3.1-flash-lite";
-const GEMINI_KEY="AQ.Ab8RN6JzXAo9mQEp8F4LY0QqHOMeLrv5QXXUeACo8wCqSpRphA"; /* hardcoded burner key */
+const GEMINI_KEY="AQ.Ab8RN6IYNCEZUX8efP908rUxQbeQpOkj0HkbQw_8HqNdYv8JGA"; /* hardcoded burner key */
 const $=s=>document.querySelector(s);
 const T={t:0,at:0,playing:false,dur:0,rate:1};
 let S=null,tickT=0;
@@ -8594,10 +8642,10 @@ async function gen(idx,signal){
   return JSON.stringify({contents:[{role:"user",parts:[part,{text:promptFor(S.lang)}]}],generationConfig:{temperature:0.2,responseMimeType:"application/json",responseSchema:{type:"ARRAY",items:{type:"OBJECT",properties:{start:{type:"STRING"},end:{type:"STRING"},text:{type:"STRING"}},required:["start","end","text"]}}}})};
  const hdr={"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY};
  /* önce AI Studio uç noktası, anahtar reddedilirse Vertex express mode */
- let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(DEF_MODEL)+":generateContent",{method:"POST",headers:hdr,body:mk(false),signal});
- if(r.status===400||r.status===401||r.status===403){const r2=await fetch("https://aiplatform.googleapis.com/v1/publishers/google/models/"+encodeURIComponent(DEF_MODEL)+":generateContent",{method:"POST",headers:hdr,body:mk(true),signal});if(r2.ok)r=r2}
+ let ep="AIStudio";let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(DEF_MODEL)+":generateContent",{method:"POST",headers:hdr,body:mk(false),signal});
+ if(r.status===400||r.status===401||r.status===403){const r2=await fetch("https://aiplatform.googleapis.com/v1/publishers/google/models/"+encodeURIComponent(DEF_MODEL)+":generateContent",{method:"POST",headers:hdr,body:mk(true),signal});if(r2.ok||r2.status!==404){r=r2;ep="Vertex"}}
  let j={};try{j=await r.json()}catch(_){}
- if(!r.ok)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
+ if(!r.ok)throw new Error("["+ep+" "+r.status+"] "+((j.error&&j.error.message)||"HTTP "+r.status));
  const txt=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||"").join("").replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();
  if(!txt){const why=(j.promptFeedback&&j.promptFeedback.blockReason)||((j.candidates||[])[0]||{}).finishReason||"boş yanıt";throw new Error("Gemini yanıt vermedi ("+why+")")}
  let arr;try{arr=JSON.parse(txt)}catch(_){throw new Error("Gemini yanıtı okunamadı")}
@@ -9152,4 +9200,56 @@ html.tube-lp #am-cursor,html.tube-lp #am-cam{-webkit-backdrop-filter:none!import
 #tn-draft.resizing{cursor:nwse-resize;outline:2px solid #2b220099}
 .tn-pop{min-width:10%;min-height:5%;}
 </style>
+<style id="tube-update-css">
+@keyframes tuRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#tube-upd{position:fixed;right:16px;bottom:16px;z-index:9700;max-width:360px;display:grid;gap:10px;padding:16px 16px 14px;border-radius:20px;background:var(--s,#1d1a26);color:var(--t,#fff);border:1px solid var(--b,#fff2);box-shadow:0 18px 50px -14px #000a;font-family:inherit;animation:tuRise .45s ease both}
+#tube-upd .tu-h{display:flex;align-items:center;gap:10px}
+#tube-upd .tu-h svg{width:26px;height:26px;flex:none}
+#tube-upd .tu-h b{font-size:16px}
+#tube-upd .tu-h i{font-style:normal;margin-left:auto;font-size:11px;letter-spacing:.08em;padding:3px 8px;border-radius:99px;background:var(--a,#ff3b5c);color:#fff}
+#tube-upd p{margin:0;font-size:13.5px;line-height:1.5;opacity:.85}
+#tube-upd .tu-a{display:flex;justify-content:flex-end;gap:8px}
+#tube-upd button{border:0;border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;color:var(--t,#fff);background:color-mix(in srgb,var(--t,#fff) 12%,transparent)}
+#tube-upd button.tu-go{background:var(--a,#ff3b5c);color:#fff;font-weight:600}
+@media(max-width:600px){#tube-upd{left:12px;right:12px;max-width:none;bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}}
+</style>
+<script id="tube-update-toast">
+(function(){
+  var CUR="2.6", LEAF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C4 11 9 5 20 4c0 11-5 16-13 16z" fill="#66d18a"/><path d="M4 20 13 11" stroke="#e9fff0" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  /* Service worker bildirime dokunulunca ?upd=2.6 ile açılır: bu sürüm görülmüş sayılır. */
+  if(/[?&]upd=2\.6/.test(location.search)){
+    try{localStorage.setItem("tubeSeenVer",CUR)}catch(e){}
+    if(window.history&&history.replaceState)history.replaceState(null,"",location.pathname+location.hash);
+  }
+  var preview=!!window.PV;
+  var show=false;
+  if(preview){
+    show=Number(window.PV.v)===2.6;
+  }else{
+    var seen=null;try{seen=localStorage.getItem("tubeSeenVer")}catch(e){}
+    show=seen!==CUR;
+  }
+  if(!show)return;
+  setTimeout(function(){
+    if(document.getElementById("tube-upd"))return;
+    var canNotify=("Notification" in window)&&Notification.permission==="default";
+    var d=document.createElement("div");
+    d.id="tube-upd";d.setAttribute("role","status");
+    d.innerHTML='<div class="tu-h">'+LEAF+'<b>Tube 2.6 hazır</b><i>YENİ</i></div>'+
+      '<p>Yeni sürümde düşük güç modu daha hafif, logonun yanında yaprak simgesi ve Tube 3.0 geri sayımı var. Güncellemek için sayfa yenilenecek.</p>'+
+      '<div class="tu-a">'+(canNotify?'<button type="button" data-tu="perm">Bildirimlere izin ver</button>':'')+'<button type="button" data-tu="later">Sonra</button><button type="button" class="tu-go" data-tu="update">Güncelle</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener("click",function(e){
+      var b=e.target.closest&&e.target.closest("[data-tu]");if(!b)return;
+      if(b.dataset.tu==="perm"){
+        Notification.requestPermission().then(function(){b.remove()});
+        return;
+      }
+      if(!preview){try{localStorage.setItem("tubeSeenVer",CUR)}catch(err){}}
+      if(b.dataset.tu==="update"){location.reload();return}
+      d.remove();
+    });
+  },2500);
+})();
+</script>
 </body></html>

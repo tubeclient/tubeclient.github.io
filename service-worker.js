@@ -1,4 +1,4 @@
-const CACHE_NAME = "tube-pwa-v36-flashlite";
+const CACHE_NAME = "tube-pwa-v38";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -18,13 +18,42 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    // Önceki sürümden cache kalmışsa bu bir güncellemedir (ilk kurulumda yoktur).
+    const isUpdate = keys.some((key) => key !== CACHE_NAME);
+    await Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)));
+    await self.clients.claim();
+    if (isUpdate) {
+      try {
+        await self.registration.showNotification("Tube 2.6 hazır", {
+          body: "Yeni sürüm yüklendi. Dokunarak güncelle.",
+          icon: "./icons/icon-192.png",
+          badge: "./icons/icon-192.png",
+          tag: "tube-update-2.6",
+          data: { url: self.registration.scope + "?upd=2.6" }
+        });
+      } catch (e) {
+        // Bildirim izni yoksa sessizce geç; uygulama içi bildirim yine görünür.
+      }
+    }
+  })());
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || self.registration.scope;
+  event.waitUntil((async () => {
+    const list = await clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of list) {
+      if ("navigate" in client) {
+        await client.focus();
+        await client.navigate(url);
+        return;
+      }
+    }
+    await clients.openWindow(url);
+  })());
 });
 
 self.addEventListener("fetch", (event) => {
