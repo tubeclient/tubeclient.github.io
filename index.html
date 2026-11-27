@@ -4048,7 +4048,7 @@ async function subSet(id,title,on){const L=LS.get("subs");
   if(!on&&sid)await auth("DELETE","subscriptions",{id:sid})}
  LS.set("subs",on?[{id,title},...L.filter(x=>x.id!=id)]:L.filter(x=>x.id!=id))}
 function drawHdr(){$("#lg").textContent=AT?"Google çıkış":"Google giriş";window.tubeDockProfile&&tubeDockProfile();drawNav();localAuthButton();if(AT&&!WHO){WHO="…";auth("GET","channels",{part:"snippet",mine:"true"}).then(r=>{const c=r.items?.[0];if(!c){WHO="";toast("Bu Google hesabında YouTube kanalı yok. Yorum yapmak ve abone olmak için önce bir kanal oluşturun.")}else{WHO=c.snippet.title;$("#lg").title=WHO;window.tubeMe={pic:th(c.snippet.thumbnails),id:c.id};window.tubeDockProfile&&tubeDockProfile()}}).catch(e=>{WHO="";toast(e.message)})}}
-const REDIRECT_URI="https://tubeclient.vercel.app/";
+const REDIRECT_URI="https://tubeclient.github.io/";
 function signIn(){if(CLIENT_ID.startsWith("BURAYA")){alert("Önce dosyanın başındaki CLIENT_ID değerini kendi OAuth istemci kimliğinizle değiştirin.");return}
  const st=crypto.randomUUID();sessionStorage.setItem("st",st);sessionStorage.setItem("ret",location.hash||"#/");
  location.href="https://accounts.google.com/o/oauth2/v2/auth?"+new URLSearchParams({client_id:CLIENT_ID,redirect_uri:REDIRECT_URI,response_type:"token",scope:"https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/youtube.upload",state:st,include_granted_scopes:"true",prompt:"select_account"})}
