@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "api/subtitles.js": { "maxDuration": 60 },
+    "api/librespeed.js": { "maxDuration": 30 }
+  },
+  "rewrites": [
+    { "source": "/backend/:f", "destination": "/api/librespeed?f=:f" }
+  ]
+}
